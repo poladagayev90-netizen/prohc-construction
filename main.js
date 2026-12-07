@@ -220,4 +220,10 @@
   let saved = 'en';
   try { saved = localStorage.getItem('prohc-lang') || (navigator.language || '').slice(0, 2); } catch (e) {}
   setLang(saved === 'es' ? 'es' : 'en');
+
+  /* mobile sticky bar: reveal only after scrolling past hero */
+  const mbar = $('.mbar'), heroEl = $('#hero');
+  if (mbar && heroEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => mbar.classList.toggle('show', !e.isIntersecting), { threshold: 0.35 }).observe(heroEl);
+  }
 })();
